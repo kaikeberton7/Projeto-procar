@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2>Pedidos Realizados para a lista: <span style="color:#1976d2">{{ nome_lista }}</span></h2>
+    <a href="/imprimir_pedidos/{{ pedidos[0].lista_id if pedidos else 0 }}" target="_blank" style="margin-bottom:16px; padding:8px 20px; background:#43a047; color:#fff; border:none; border-radius:6px; font-weight:600; text-decoration:none; display:inline-block;">🖨️ Modelo de impressão</a>
+    <table>
+        <tr>
+            <th>Produto</th>
+            <th>Referência</th>
+            <th>Quantidade</th>
+            <th>Valor</th>
+            <th>Valor bruto</th>
+        </tr>
+        {% for pedido in pedidos %}
+        {% set valor_bruto = pedido.quantidade * pedido.valor %}
+        <tr>
+            <td>{{ pedido.produto }}</td>
+            <td>{{ pedido.referencia }}</td>
+            <td>{{ pedido.quantidade }}</td>
+            <td>R$ {{ '%.2f'|format(pedido.valor) }}</td>
+            <td>R$ {{ '%.2f'|format(valor_bruto) }}</td>
+        </tr>
+        {% endfor %}
+        <tr style="background:#f2f2f2;font-weight:bold;">
+            <td colspan="4" style="text-align:right;">Valor total:</td>
+            <td>R$ {{ '%.2f'|format(valor_total) }}</td>
+        </tr>
+    </table>
+    <br>
+    <a href="/">Voltar à página inicial</a>
+{% endblock %}

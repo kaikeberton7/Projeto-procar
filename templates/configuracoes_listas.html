@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+    {% if mensagem %}
+        <div style="color: green; font-weight: bold; margin-bottom: 15px;">{{ mensagem }}</div>
+    {% endif %}
+    <h2>Editar Listas</h2>
+    <div style="margin-bottom:20px;">
+        <form method="get" style="display:inline-block; margin-right:10px;">
+            <label for="data_filtro">Filtrar por data:</label>
+            <input type="date" id="data_filtro" name="data" value="{{ data_filtro or '' }}">
+            <button type="submit">Filtrar</button>
+        </form>
+        <form method="get" style="display:inline-block;">
+            <label for="mes_filtro">Filtrar por mês:</label>
+            <input type="month" id="mes_filtro" name="mes" value="{{ mes_filtro or '' }}">
+            <button type="submit">Filtrar</button>
+        </form>
+    </div>
+    <ul>
+        {% if request.args.get('data') or request.args.get('mes') %}
+            {% for lista in listas %}
+                <li>
+                    <form method="post" style="display:inline;">
+                        <input type="hidden" name="tipo" value="lista">
+                        <input type="hidden" name="lista_id" value="{{ lista.id }}">
+                        <input type="hidden" name="data" value="{{ request.args.get('data', '') }}">
+                        <input type="hidden" name="mes" value="{{ request.args.get('mes', '') }}">
+                        <input type="text" name="novo_nome" value="{{ lista.nome_lista }}" required>
+                        <button type="submit" name="acao" value="editar">Editar Nome</button>
+                        <button type="submit" name="acao" value="apagar" onclick="return confirm('Apagar esta lista?')">Apagar Lista</button>
+                    </form>
+                    <ul>
+                        {% for pedido in lista.pedidos %}
+                            <li>
+                                <form method="post" style="display:inline;">
+                                    <input type="hidden" name="tipo" value="pedido">
+                                    <input type="hidden" name="lista_id" value="{{ lista.id }}">
+                                    <input type="hidden" name="pedido_id" value="{{ pedido.id }}">
+                                    <input type="hidden" name="data" value="{{ request.args.get('data', '') }}">
+                                    <input type="hidden" name="mes" value="{{ request.args.get('mes', '') }}">
+                                    Produto: <input type="text" name="produto" value="{{ pedido.produto }}" required>
+                                    Referência: <input type="text" name="referencia" value="{{ pedido.referencia }}" required>
+                                    Quantidade: <input type="number" name="quantidade" value="{{ pedido.quantidade }}" required>
+                                    Valor: <input type="number" step="0.01" name="valor" value="{{ pedido.valor }}" required>
+                                    <button type="submit" name="acao" value="editar">Editar Pedido</button>
+                                    <button type="submit" name="acao" value="apagar" onclick="return confirm('Apagar este pedido?')">Apagar Pedido</button>
+                                </form>
+                            </li>
+                        {% else %}
+                            <li>Nenhum pedido nesta lista.</li>
+                        {% endfor %}
+                    </ul>
+                </li>
+            {% else %}
+                <li>Nenhuma lista encontrada para o filtro.</li>
+            {% endfor %}
+        {% else %}
+            <li>Use o filtro acima para visualizar as listas.</li>
+        {% endif %}
+    </ul>
+    <br>
+    <a href="/">Voltar à página inicial</a>
+{% endblock %}

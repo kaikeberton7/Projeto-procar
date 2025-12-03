@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2>Listas de Pedidos</h2>
+    <div style="margin-bottom:20px;">
+        <form method="get">
+            <label for="data_filtro">Filtrar listas por data:</label>
+            <input type="date" id="data_filtro" name="data" value="{{ data_filtro or '' }}">
+            <button type="submit">Filtrar</button>
+        </form>
+        <form method="get" style="margin-left:10px;display:inline-block;">
+            <label for="mes_filtro">Filtrar por mês:</label>
+            <input type="month" id="mes_filtro" name="mes" value="{{ mes_filtro or '' }}">
+            <button type="submit">Filtrar</button>
+        </form>
+    </div>
+    <ul>
+        {% if request.args.get('data') or request.args.get('mes') %}
+            {% for lista in listas %}
+                <li>
+                    <strong>{{ lista.nome_lista }}</strong> ({{ lista.data_criacao_br }})<br>
+                    <a href="/novo_pedido/{{ lista.id }}" class="btn btn-add">➕ Adicionar pedido</a>
+                    <a href="/pedidos/{{ lista.id }}" class="btn btn-view">📒 Ver pedidos</a>
+                </li>
+            {% else %}
+                <li>Nenhuma lista encontrada para o filtro.</li>
+            {% endfor %}
+        {% else %}
+            <li>Use o filtro acima para visualizar as listas.</li>
+        {% endif %}
+    </ul>
+{% endblock %}

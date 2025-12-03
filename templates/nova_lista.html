@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2>Criar Nova Lista de Pedidos</h2>
+    <form method="post" class="form-lista">
+        <label for="nome_lista">Nome do Lugar:</label>
+        <input type="text" id="nome_lista" name="nome_lista" required><br>
+        <button type="submit">Criar Lista</button>
+    </form>
+    <br>
+    <a href="/">Voltar à página inicial</a>
+{% endblock %}

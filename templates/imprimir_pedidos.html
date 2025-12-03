@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+    <div id="impressao-pedidos" style="max-width:700px;margin:auto;padding:32px 24px 24px 24px;background:#fff;border-radius:12px;box-shadow:0 2px 16px rgba(0,0,0,0.08);">
+        <h2 style="text-align:center;color:#c62828;font-family:'Montserrat',Arial,sans-serif;letter-spacing:2px;">Pedidos - {{ nome_lista }}</h2>
+        <table style="width:100%;border-collapse:collapse;margin-top:24px;">
+            <thead>
+                <tr style="background:#f2f2f2;">
+                    <th style="padding:8px;border:1px solid #ddd;">Produto</th>
+                    <th style="padding:8px;border:1px solid #ddd;">Referência</th>
+                    <th style="padding:8px;border:1px solid #ddd;">Quantidade</th>
+                    <th style="padding:8px;border:1px solid #ddd;">Valor</th>
+                    <th style="padding:8px;border:1px solid #ddd;">Valor bruto</th>
+                    <th style="padding:8px;border:1px solid #ddd;width:50px;">Quantidade de compra</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pedido in pedidos %}
+                {% set valor_bruto = pedido.quantidade * pedido.valor %}
+                <tr>
+                    <td style="padding:8px;border:1px solid #ddd;">{{ pedido.produto }}</td>
+                    <td style="padding:8px;border:1px solid #ddd;">{{ pedido.referencia }}</td>
+                    <td style="padding:8px;border:1px solid #ddd;">{{ pedido.quantidade }}</td>
+                    <td style="padding:8px;border:1px solid #ddd;">R$ {{ '%.2f'|format(pedido.valor) }}</td>
+                    <td style="padding:8px;border:1px solid #ddd;">R$ {{ '%.2f'|format(valor_bruto) }}</td>
+                    <td style="padding:8px;border:1px solid #ddd;background:#fff;width:50px;"></td>
+                </tr>
+                {% endfor %}
+                <tr style="background:#f2f2f2;font-weight:bold;">
+                    <td colspan="5" style="text-align:right;">Valor total:</td>
+                    <td>R$ {{ '%.2f'|format(valor_total) }}</td>
+                </tr>
+            </tbody>
+        </table>
+        <div style="margin-top:32px;text-align:right;font-size:0.95em;color:#888;">
+            <span>Data de impressão: {{ data_impressao }}</span>
+        </div>
+        <button onclick="window.print()" style="margin-top:24px;padding:8px 20px;background:#1976d2;color:#fff;border:none;border-radius:6px;font-weight:600;cursor:pointer;">🖨️ Imprimir</button>
+    </div>
+    <style>
+        @media print {
+            body * { visibility: hidden !important; }
+            #impressao-pedidos, #impressao-pedidos * { visibility: visible !important; }
+            #impressao-pedidos { position: absolute; left: 0; top: 0; width: 100vw; margin: 0; box-shadow: none; }
+            #impressao-pedidos button { display: none; }
+        }
+    </style>
+{% endblock %}

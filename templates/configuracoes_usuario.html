@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2>Editar Login</h2>
+    <div style="max-width:400px;margin:auto;padding:32px 24px;background:#fff;border-radius:12px;box-shadow:0 2px 16px rgba(0,0,0,0.08);">
+        {% if erro_login %}<div style="color:#d32f2f;text-align:center;margin-bottom:12px;">{{ erro_login }}</div>{% endif %}
+        {% if not erro_login and request.method == 'POST' %}
+            <div style="color:#43a047;text-align:center;margin-bottom:12px;">Nome e/ou senha alterados com sucesso!</div>
+        {% endif %}
+        <form method="post">
+            <label for="novo_nome" style="font-weight:bold;">Novo nome de usuário:</label><br>
+            <input type="text" id="novo_nome" name="novo_nome" value="{{ usuario.nome }}" required style="width:100%;margin-bottom:12px;border:2px solid #1976d2;border-radius:6px;font-size:1.1em;"><br>
+            <label for="senha_atual">Senha atual:</label><br>
+            <input type="password" id="senha_atual" name="senha_atual" required style="width:100%;margin-bottom:12px;"><br>
+            <label for="nova_senha" style="font-weight:bold;">Nova senha:</label><br>
+            <input type="password" id="nova_senha" name="nova_senha" required style="width:100%;margin-bottom:18px;border:2px solid #1976d2;border-radius:6px;font-size:1.1em;"><br>
+            <button type="submit" style="width:100%;padding:10px;background:#1976d2;color:#fff;border:none;border-radius:6px;font-weight:600;">Salvar</button>
+        </form>
+    </div>
+    <br>
+    <a href="/">Voltar à página inicial</a>
+{% endblock %}
