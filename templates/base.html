@@ -99,12 +99,37 @@
     <header>
         <h1>PROCAR EQUIPADORA</h1>
         <nav>
-            <a href="/">INÍCIO</a>
-            <a href="/nova_lista">NOVA LISTA</a>
+            <a href="/">
+                <span style="vertical-align:middle;display:inline-block;width:20px;height:20px;margin-right:6px;">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="8" width="16" height="10" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="7" y="12" width="6" height="6" rx="1" fill="#111"/></svg>
+                </span>INÍCIO
+            </a>
+            <a href="/listas">
+                <span style="vertical-align:middle;display:inline-block;width:20px;height:20px;margin-right:6px;">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="3" rx="1.5" fill="#111"/><rect x="3" y="9" width="14" height="3" rx="1.5" fill="#111"/><rect x="3" y="14" width="14" height="3" rx="1.5" fill="#111"/></svg>
+                </span>LISTAS DE PEDIDO
+            </a>
+            <a href="/nova_lista">
+                <span style="vertical-align:middle;display:inline-block;width:20px;height:20px;margin-right:6px;">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="9" width="14" height="2" rx="1" fill="#111"/><rect x="9" y="3" width="2" height="14" rx="1" fill="#111"/></svg>
+                </span>NOVA LISTA
+            </a>
+            <a href="/configuracoes/listas" style="background:#e53935; color:#fff; font-weight:600;">
+                <span style="vertical-align:middle;display:inline-block;width:20px;height:20px;margin-right:6px;">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="15" width="14" height="2" rx="1" fill="#fff" stroke="#fff" stroke-width="0.5"/><rect x="3" y="3" width="14" height="2" rx="1" fill="#fff" stroke="#fff" stroke-width="0.5"/><rect x="3" y="9" width="14" height="2" rx="1" fill="#fff" stroke="#fff" stroke-width="0.5"/><rect x="9" y="3" width="2" height="14" rx="1" fill="#111"/><rect x="5" y="5" width="10" height="10" rx="2" fill="#e53935"/></svg>
+                </span>Editar Listas
+            </a>
             <div class="submenu">
-                <a href="#" style="background:#e53935;">CONFIGURAÇÕES ▼</a>
+                <a href="#" style="background:#e53935;display:inline-flex;align-items:center;gap:6px;">
+                    <span style="display:inline-flex;align-items:center;height:20px;">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="10" cy="10" r="3.5" stroke="#111" stroke-width="2" fill="none"/>
+                            <path d="M10 2v2M10 16v2M18 10h-2M4 10H2M15.07 4.93l-1.42 1.42M6.35 15.07l-1.42 1.42M15.07 15.07l-1.42-1.42M6.35 4.93L4.93 6.35" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <span style="display:inline-block;line-height:1;">CONFIGURAÇÕES</span>
+                </a>
                 <div class="submenu-content">
-                    <a href="/configuracoes/listas">Editar Listas</a>
                     <a href="/configuracoes/usuario">Editar Login</a>
                 </div>
             </div>
